@@ -3,9 +3,10 @@
 main{max-width:1200px;margin:auto;padding:8px}canvas{display:block;width:100%;touch-action:none;border-radius:4px}
 .b{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;padding:10px 4px}.b div{display:flex;align-items:center;gap:8px}
 button{font:inherit;min-width:44px;min-height:44px;border:1px solid #a98a5a;border-radius:6px;background:#3a2a1c;color:#ecdfc4}button:active{background:#5b4128}b{color:#e8b75a;font-weight:400}p{margin:2px 8px 10px;text-align:center;font-size:15px;color:#c9b894}
-@media(orientation:landscape) and (max-height:520px){canvas{width:auto;height:calc(100vh - 78px);margin:auto}p{display:none}.b{padding:6px}}
+@media(orientation:landscape) and (min-width:560px){main{display:grid;grid-template-columns:auto minmax(150px,230px);gap:0 14px;justify-content:center;align-content:center;min-height:100vh;min-height:100dvh;max-width:none;padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}canvas{grid-row:1/3;width:min(calc(100vw - 270px),calc((100vh - 12px)*1.4141));width:min(calc(100vw - 270px),calc((100dvh - 12px)*1.4141))}.b{flex-direction:column;align-self:end;text-align:center;padding:4px 0}.b div{flex-wrap:wrap;justify-content:center;gap:4px 6px}.gk span{flex:0 0 100%}.gk b{white-space:nowrap}p{align-self:start;margin:8px 0}}
+@media(orientation:landscape) and (max-height:500px){html,body{font-size:15px}main{grid-template-columns:auto 196px}canvas{width:min(calc(100vw - 236px),calc((100dvh - 12px)*1.4141))}p{font-size:13px;margin:4px 0}}
 </style></head><body><main><canvas id="c" width="1680" height="1188"></canvas>
-<div class="b"><div><span id="stand" aria-live="polite"></span></div><div>Größe der Kapuze <button id="m" aria-label="kleiner">−</button><b id="g"></b><button id="p" aria-label="größer">+</button></div></div>
+<div class="b"><div><span id="stand" aria-live="polite"></span></div><div class="gk"><span>Größe der Kapuze</span> <button id="m" aria-label="kleiner">−</button><b id="g"></b><button id="p" aria-label="größer">+</button></div></div>
 <p>Tippt auf ein Licht, um es anzuzünden. Zieht Michael und die Gestalt auf eine Stufe. Unten rechts seht ihr mit den Augen der Magd.</p></main><script>
 const L={"Kerze": [4, 28], "Öllampe": [5, 17], "Fackel": [10, 23], "Laterne": [15, 29], "Kienspan": [14, 17]},AUGE=[0, 43],BALKEN=[21, 37],X0=18,W=60,D=47,K=4,M=5*K,OX=62*K,OY=268*K;
 const X=x=>OX+M*x,Y=y=>OY-M*y,c=document.getElementById('c'),x=c.getContext('2d'),lade=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
